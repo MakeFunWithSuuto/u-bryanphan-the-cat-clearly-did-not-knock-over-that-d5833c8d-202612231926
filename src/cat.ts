@@ -240,7 +240,7 @@ function note(canvas: Canvas, x: number, y: number, s: number): void {
   }
 }
 
-/** Pursed lips pushed to one side, a puff of breath and a stray tune: "who, me?". */
+/** Pursed lips pushed to one side and a tune floating up past the ear: "who, me?". */
 function whistle(canvas: Canvas): void {
   const [x, y] = [CX + 14, 453];
   canvas.fill(ellipse(x, y, 21, 20), [255, 232, 214], 0.9, 4);
