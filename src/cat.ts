@@ -209,7 +209,7 @@ function ears(canvas: Canvas): void {
 }
 
 /** The eyes drift up and to the right: anywhere but the mug, which is down and to the left. */
-const GAZE: Point = [14, -13];
+const GAZE: Point = [21, -17];
 
 function eye(canvas: Canvas, ex: number, ey: number, side: number): void {
   canvas.fill(ellipse(ex, ey + 2, 64, 68), [150, 74, 30], 0.45, 9);
@@ -223,10 +223,11 @@ function eye(canvas: Canvas, ex: number, ey: number, side: number): void {
     const spoke = noise(Math.atan2(y - py, x - px) * 14, 7) - 0.5;
     return [c[0] + spoke * 52, c[1] + spoke * 44, c[2] + spoke * 20];
   });
-  canvas.fill(intersect(ellipse(ex, ey + 1, 50, 54), ellipse(px, py, 34, 38)), [22, 12, 10], 1, 2);
+  // A smaller pupil jammed into the corner, so the side-eye survives a thumbnail.
+  canvas.fill(intersect(ellipse(ex, ey + 1, 51, 55), ellipse(px, py, 29, 32)), [22, 12, 10], 1, 2);
   canvas.fill(intersect(iris, ellipse(ex, ey - 62, 74, 34)), [30, 14, 8], 0.55, 8);
-  canvas.fill(circle(px - 13, py - 19, 12.5), [255, 255, 255], 1);
-  canvas.fill(circle(px + 16, py + 17, 6), [255, 255, 255], 0.75);
+  canvas.fill(circle(px - 9, py - 15, 11), [255, 255, 255], 1);
+  canvas.fill(circle(px + 12, py + 13, 5), [255, 255, 255], 0.75);
   canvas.fill(ellipse(ex - 6, ey + 36, 24, 8), [236, 246, 176], 0.5, 8);
   canvas.line(bezier([ex - 59, ey - 3], [ex - 48, ey - 80], [ex + 48, ey - 80], [ex + 59, ey - 3], 20), 7, INK, 0.9);
 }
@@ -269,10 +270,10 @@ function halo(canvas: Canvas): void {
 function face(canvas: Canvas): void {
   eye(canvas, CX - 77, 348, -1);
   eye(canvas, CX + 77, 348, 1);
-  // Brows lifted high and even: breezy, with nothing on its conscience.
+  // Brows faint, level and high: breezy, with nothing on its conscience.
   for (const side of [-1, 1]) {
-    const brow = bezier([CX + side * 40, 256], [CX + side * 56, 242], [CX + side * 86, 240], [CX + side * 108, 254], 12);
-    canvas.line(brow, 10, [160, 78, 28], 0.85, 0.45);
+    const brow = bezier([CX + side * 48, 250], [CX + side * 64, 244], [CX + side * 82, 244], [CX + side * 100, 249], 12);
+    canvas.line(brow, 8, [160, 78, 28], 0.6, 0.6);
     canvas.fill(ellipse(CX + side * 142, 430, 34, 20), PINK, 0.55, 18);
   }
   const nose = polygon([[CX - 14, 413], [CX + 14, 413], [CX, 426]], 6);
