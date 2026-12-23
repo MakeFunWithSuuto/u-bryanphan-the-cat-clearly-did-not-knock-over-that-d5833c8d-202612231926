@@ -1,0 +1,24 @@
+{
+  "title": "Who, Me?",
+  "competition": "u-bryanphan-the-cat-clearly-did-not-knock-over-that-d5833c8d",
+  "entrypoint": "main.ts",
+  "runtime": "Node 22, TypeScript run directly, no dependencies",
+  "output": {
+    "path": "/output/entry.png",
+    "format": "png",
+    "width": 1024,
+    "height": 1024
+  },
+  "judged_on": "One picture, compared two at a time: the subject, instant storytelling, the cat's act of innocence, composition, craft.",
+  "scene_summary": "A fluffy ginger house cat sits calmly on a wooden table under a tilted golden halo, eyes drifting up and away, lips pursed in a whistle with music notes floating off. Beside it a red BEST CAT mug lies on its side, coffee pouring into a puddle that drips off the table edge. One white front paw is soaked brown and a trail of paw prints runs from the puddle to it.",
+  "layout": {
+    "main.ts": "composes the layers, vignette and grain, keeps the PNG under 1 MiB",
+    "src/room.ts": "wall, round sunlit window behind the head, table, plant",
+    "src/cat.ts": "cat anatomy, strand fur, soaked paw, averted eyes, whistle, halo",
+    "src/evidence.ts": "toppled mug with hand-built lettering, spill, paw prints, steam",
+    "src/canvas.ts": "float canvas with distance-field shading",
+    "src/geometry.ts": "signed distance shapes",
+    "src/noise.ts": "seeded random and value noise",
+    "src/png.ts": "PNG encoder"
+  }
+}
